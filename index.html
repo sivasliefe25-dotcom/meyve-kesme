@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#08040b">
+  <title>Neon Slicer</title>
+  
+  <!-- SEO -->
+  <meta name="description" content="A fast-paced neon styled fruit slicing game optimized for mobile swipe actions. Slice incoming glowing fruits and avoid bombs.">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;900&family=Outfit:wght@400;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="game-container">
+    
+    <!-- Top HUD Overlay -->
+    <header class="hud">
+      <div class="hud-item score-container">
+        <span class="label">SCORE</span>
+        <span class="value" id="score-val">0000</span>
+      </div>
+      <div class="hud-item lives-container">
+        <span class="label">LIVES</span>
+        <div class="hearts" id="hearts-box">
+          <svg class="heart-icon" viewBox="0 0 24 24" id="heart-1"><path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          <svg class="heart-icon" viewBox="0 0 24 24" id="heart-2"><path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          <svg class="heart-icon" viewBox="0 0 24 24" id="heart-3"><path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        </div>
+      </div>
+    </header>
+
+    <!-- Game Drawing Canvas -->
+    <canvas id="game-canvas"></canvas>
+
+    <!-- Game Over Overlay -->
+    <div class="overlay" id="game-over-overlay">
+      <div class="glass-panel">
+        <div class="crash-title">GAME OVER</div>
+        <p class="subtitle">ALL LIVES DEPLETED</p>
+        
+        <div class="final-score-panel">
+          <div class="final-stat-box">
+            <span class="label">SCORE</span>
+            <span class="value" id="final-score">0000</span>
+          </div>
+          <div class="final-stat-box">
+            <span class="label">BEST RECORD</span>
+            <span class="value" id="final-highscore">0000</span>
+          </div>
+        </div>
+
+        <button class="btn btn-primary" id="restart-btn">PLAY AGAIN</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
